@@ -98,7 +98,7 @@ export default function Home(){
         <p className="text-center mt-4 font-inter text-[#E8D9B5] tracking-wider text-sm">Stop the world, have a coffee.</p>
       </section>
       
-      <div className="opacity-0 animate-fade-up [animation-delay:1400ms] flex items-center gap-4 px-4 mt-20">
+      <div className="opacity-0 animate-fade-up [animation-delay:1400ms] flex items-center gap-4 px-4 -mt-40">
   <div className="flex-1 h-px bg-[#E7D7B8]" />
 
   <h2 className="text-[#FAF3DC] tracking-wider font-inter text-sm whitespace-nowrap">
