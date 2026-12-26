@@ -44,7 +44,7 @@ function Card({ name, descr, image, price, signature }) {
           </span>
         </div>
 
-        <div className="card-front relative bg-white/10 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
+        <div className="card-front relative bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
           {signature && (
             <span className="absolute top-3 right-3 bg-[#5B1212] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
               Signature
@@ -52,15 +52,15 @@ function Card({ name, descr, image, price, signature }) {
           )}
 
           <div className="w-full flex flex-col gap-3">
-            <h3 className="text-2xl md:text-3xl font-albert-sans font-semibold text-[#5B1212]">
+            <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#5B1212]">
               {name}
             </h3>
 
-            <span className="text-sm font-albert-sans tracking-wider text-[#582B12]">
+            <span className="text-sm font-inter tracking-wider text-[#582B12]">
               {price}
             </span>
 
-            <p className="text-xs md:text-sm font-albert-sans font-light tracking-wide text-[#5B1212]/70">
+            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-[#5B1212]/70">
               {descr}
             </p>
 
@@ -68,7 +68,7 @@ function Card({ name, descr, image, price, signature }) {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 bg-[#582B12] hover:bg-[#5B1212] text-[#F4E8D3] font-albert-sans text-xs md:text-sm tracking-wide px-4 py-2 rounded-md w-fit transition-colors"
+              className="mt-2 inline-flex items-center justify-center gap-2 border border-white/60 bg-white/10 hover:bg-white/20 text-[#2E1F16] font-albert-sans text-xs md:text-sm tracking-wide px-4 py-2 rounded-md w-fit transition-colors"
             >
               Order on WhatsApp
             </a>
@@ -108,7 +108,7 @@ export default function Home(){
   <div className="flex-1 h-px bg-[#E7D7B8]" />
 </div>
 
-<section id="fav" className="w-full h-fit px-4 py-16 -mt-4 flex flex-col md:mt-20">
+<section id="fav" className="w-full h-fit px-4 py-16 -mt-72 flex flex-col md:mt-20">
 
 <div>
   {cards.map((card) => (
