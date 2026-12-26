@@ -8,7 +8,7 @@ const cards = [
   {
     name: "Chicken Pesto with Roasted Pepper Sauce",
     descr: "Grilled chicken with basil pesto and roasted pepper sauce.",
-    price: "₹400",
+    price: "400",
     image: "",
     signature: false,
   },
@@ -52,15 +52,15 @@ function Card({ name, descr, image, price, signature }) {
           )}
 
           <div className="w-full flex flex-col gap-3">
-            <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#5B1212]">
+            <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
               {name}
             </h3>
 
-            <span className="text-sm font-inter tracking-wider text-[#582B12]">
+            <span className="text-sm font-inter tracking-wider text-[#2E1F16]">
               {price}
             </span>
 
-            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-[#5B1212]/70">
+            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-white/70">
               {descr}
             </p>
 
@@ -98,7 +98,7 @@ export default function Home(){
         <p className="text-center mt-4 font-inter text-[#E8D9B5] tracking-wider text-sm">Stop the world, have a coffee.</p>
       </section>
       
-      <div className="opacity-0 animate-fade-up [animation-delay:1400ms] flex items-center -mt-80 md:-mt-20 gap-4 px-4 mt-40">
+      <div className="opacity-0 animate-fade-up [animation-delay:1400ms] flex items-center md:-mt-20 gap-4 px-4 mt-40">
   <div className="flex-1 h-px bg-[#E7D7B8]" />
 
   <h2 className="text-[#FAF3DC] tracking-wider font-inter text-sm whitespace-nowrap">
