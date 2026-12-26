@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+body { margin: 0; }
+a { text-decoration: none;}
+
 @keyframes fadeInLeft {
     from { opacity: 0; transform: translateX(-40px); }
     to { opacity: 1; transform: translateX(0); }

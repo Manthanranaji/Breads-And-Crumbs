@@ -1,5 +1,11 @@
-import { Cormorant_Garamond, Inter, Allura, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Inter, Allura, Playfair_Display, Fraunces } from "next/font/google";
 import "./globals.css";
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["300","400","500","600","700"]
+});
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -34,7 +40,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorant.variable} ${allura.variable} ${playfair.variable} h-full antialiased`}
+      className={`${inter.variable} ${fraunces.variable} ${cormorant.variable} ${allura.variable} ${playfair.variable} h-full antialiased`}
     >
       
       <body className="min-h-full flex flex-col">

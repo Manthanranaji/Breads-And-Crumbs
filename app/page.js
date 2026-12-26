@@ -1,69 +1,122 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import NavBar from "./navbar"
+import Image from "next/image"
+import { useRef, useState, useEffect} from 'react'
+
+const cards = [
+  {
+    name: "Chicken Pesto with Roasted Pepper Sauce",
+    descr: "Grilled chicken with basil pesto and roasted pepper sauce.",
+    price: "₹400",
+    image: "",
+    signature: false,
+  },
+  
+]
+
+const WHATSAPP_NUMBER = "919876634626" // e.g. "919999999999", no + or spaces
+
+function Card({ name, descr, image, price, signature }) {
+  const ref = useRef(null)
+  const [flipped, setFlipped] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setFlipped(true)
+      },
+      { threshold: 0.7 }
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+
+  const orderMessage = `Hi, I'd like to order ${name}.`
+  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderMessage)}`
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div ref={ref} className="card-flip">
+      <div className={`card-inner ${flipped ? 'flipped' : ''}`}>
+        <div className="card-back bg-white/10 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-xl rounded-3xl flex items-center justify-center">
+          <span className="font-fraunces text-[#5B1212]/20 tracking-widest text-sm">
+            Breads & Crumbs
+          </span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+        <div className="card-front relative bg-white/10 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
+          {signature && (
+            <span className="absolute top-3 right-3 bg-[#5B1212] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
+              Signature
+            </span>
+          )}
+
+          <div className="w-full flex flex-col gap-3">
+            <h3 className="text-2xl md:text-3xl font-albert-sans font-semibold text-[#5B1212]">
+              {name}
+            </h3>
+
+            <span className="text-sm font-albert-sans tracking-wider text-[#582B12]">
+              {price}
+            </span>
+
+            <p className="text-xs md:text-sm font-albert-sans font-light tracking-wide text-[#5B1212]/70">
+              {descr}
+            </p>
+
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center justify-center gap-2 bg-[#582B12] hover:bg-[#5B1212] text-[#F4E8D3] font-albert-sans text-xs md:text-sm tracking-wide px-4 py-2 rounded-md w-fit transition-colors"
+            >
+              Order on WhatsApp
+            </a>
+          </div>
+
+          <div className="w-full md:h-64">
+            <img
+              src={image}
+              
+              className="rounded-sm w-full h-full md:object-contain md:rounded-lg object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
+      </div>
+
+      
+    </div>
+  )
+}
+
+export default function Home(){
+  return(
+    <div className="w-full min-h-screen bg-[#5E6B3A]">
+      <NavBar/>
+      <section className="flex flex-col w-full min-h-screen mt-40 px-6">
+        <h1 className="text-[#FAF3DC] font-fraunces text-7xl">Breads<span className="-mt-1 block text-5xl text-center">&</span><span className="-mt-3 block text-right">Crumbs</span></h1>
+        <p className="text-center mt-4 font-inter text-[#E8D9B5] tracking-wider text-sm">Stop the world, have a coffee.</p>
+      </section>
+      
+      <div className="opacity-0 animate-fade-up [animation-delay:1400ms] flex items-center -mt-80 md:-mt-20 gap-4 px-4 mt-40">
+  <div className="flex-1 h-px bg-[#E7D7B8]" />
+
+  <h2 className="text-[#FAF3DC] tracking-wider font-inter text-sm whitespace-nowrap">
+    Our Favourites
+  </h2>
+
+  <div className="flex-1 h-px bg-[#E7D7B8]" />
+</div>
+
+<section id="fav" className="w-full h-fit px-4 py-16 -mt-4 flex flex-col md:mt-20">
+
+<div>
+  {cards.map((card) => (
+    <Card key={card.name} {...card} />
+  ))}
+</div>
+</section>
+
     </div>
   );
 }

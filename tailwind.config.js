@@ -11,7 +11,8 @@ module.exports = {
         cormorant: ["var(--font-cormorant)"],
         inter: ["var(--font-inter)"],
         allura: ["var(--font-allura)"],
-        playfair: ["var(--font-playfair)"],       
+        playfair: ["var(--font-playfair)"], 
+        fraunces: ["var(--font-fraunces)"],      
       },
 
       animation: {
