@@ -20,6 +20,7 @@ const WHATSAPP_NUMBER = "919876634626" // e.g. "919999999999", no + or spaces
 function Card({ name, descr, image, price, signature }) {
   const ref = useRef(null)
   const [flipped, setFlipped] = useState(false)
+  const [revealed, setRevealed] = useState(false)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -44,27 +45,28 @@ function Card({ name, descr, image, price, signature }) {
           </span>
         </div>
 
-        <div className="card-front group aspect-square overflow-hidden relative bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
+        <div onClick={() => setRevealed(!revealed)} className="card-front group aspect-square overflow-hidden relative bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
           {signature && (
             <span className="absolute z-20 top-3 right-3 bg-[#C9A45C] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
               Signature
             </span>
           )}
         
-          <div className="absolute transition duration-700 group-hover:bg-transparent group-hover:backdrop-blur-none group-hover:shadow-none group-hover:border-transparent inset-0 p-6 justify-center pr-[45%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl shadow-lg backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)]">
-            <h3 className="transition-opacity duration-700 group-hover:opacity-0 text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
+        <div className={`absolute inset-0 p-6 justify-center pr-[45%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ${revealed ? "!bg-transparent !backdrop-blur-none !shadow-none !border-transparent" : ""}`}>
+            <h3 className={`transition-opacity duration-700 ${revealed ? "opacity-0" : "opacity-100"} text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]`}>
               {name}
             </h3>
 
-            <span className="transition-opacity duration-700 group-hover:opacity-0 text-lg font-cormorant tracking-wider text-[#F0D58C] font-semibold">
+            <span className={`transition-opacity duration-700 ${revealed ? "opacity-0" : "opacity-100"} text-lg font-cormorant tracking-wider text-[#F0D58C] font-semibold`}>
               {price}
             </span>
 
-            <p className="transition-opacity duration-700 group-hover:opacity-0 text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/90">
+            <p className={`transition-opacity duration-700 ${revealed ? "opacity-0" : "opacity-100"} text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/90`}>
               {descr}
             </p>
 
             <a
+              onClick={(e) => e.stopPropagation()}
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
