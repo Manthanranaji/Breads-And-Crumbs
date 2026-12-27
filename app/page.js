@@ -12,6 +12,13 @@ const cards = [
     image: "/latte.jpg",
     signature: true,
   },
+  {
+    name: "Butter Croissant",
+    desrc: "Buttery layers, made to share with your bestie.",
+    price: "140",
+    image: "/croissant.jpg",
+    signature: true,
+  }
   
 ]
 
