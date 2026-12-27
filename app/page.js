@@ -24,7 +24,7 @@ const cards = [
 
 const WHATSAPP_NUMBER = "919876634626" // e.g. "919999999999", no + or spaces
 
-function Card({ name, descr, image, price, signature }) {
+function Card({ name, descr, image, price, signature, best }) {
   const ref = useRef(null)
   const [flipped, setFlipped] = useState(false)
   const [revealed, setRevealed] = useState(false)
@@ -131,9 +131,9 @@ export default function Home(){
 
 <section
   id="fav"
-  className="flex flex-col gap-8"
+  className="w-full px-4 py-16"
 >
-  <div>
+  <div className="flex flex-col gap-8">
     {cards.map((card) => (
       <Card key={card.name} {...card} />
     ))}
