@@ -23,7 +23,7 @@ const cards = [
     name: "Veg Grilled Sandwich",
     descr: "Crispy enough to break your teeth.",
     price: "190",
-    image: "",
+    
     best: false,
     signature: false,
   },
