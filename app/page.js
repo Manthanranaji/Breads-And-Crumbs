@@ -6,11 +6,11 @@ import { useRef, useState, useEffect} from 'react'
 
 const cards = [
   {
-    name: "Chicken Pesto with Roasted Pepper Sauce",
-    descr: "Grilled chicken with basil pesto and roasted pepper sauce.",
-    price: "400",
-    image: "",
-    signature: false,
+    name: "Iced Hazelnut Latte",
+    descr: "A treat you'd love. Not bitter, not sweet, perfectly balanced.",
+    price: "220",
+    image: "/latte.jpg",
+    signature: true,
   },
   
 ]
@@ -51,7 +51,7 @@ function Card({ name, descr, image, price, signature }) {
             </span>
           )}
 
-          <div className="w-full flex flex-col gap-3">
+          <div className="w-full flex flex-col z-10">
             <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
               {name}
             </h3>
@@ -78,7 +78,7 @@ function Card({ name, descr, image, price, signature }) {
             <img
               src={image}
               
-              className="rounded-sm w-full h-full md:object-contain md:rounded-lg object-cover"
+              className="rounded-sm w-full h-full md:object-contain z-0 md:rounded-lg object-cover"
             />
           </div>
         </div>
