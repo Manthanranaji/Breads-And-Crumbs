@@ -51,16 +51,16 @@ function Card({ name, descr, image, price, signature }) {
             </span>
           )}
         
-          <div className="absolute transition group-hover:opacity-0 inset-0 p-6 justify-center pr-[45%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl shadow-lg backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)]">
-            <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
+          <div className="absolute transition duration-700 group-hover:bg-transparent group-hover:backdrop-blur-none group-hover:shadow-none group-hover:border-transparent inset-0 p-6 justify-center pr-[45%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl shadow-lg backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)]">
+            <h3 className="transition-opacity duration-700 group-hover:opacity-0 text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
               {name}
             </h3>
 
-            <span className="text-lg font-cormorant tracking-wider text-[#F0D58C] font-semibold">
+            <span className="transition-opacity duration-700 group-hover:opacity-0 text-lg font-cormorant tracking-wider text-[#F0D58C] font-semibold">
               {price}
             </span>
 
-            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/90">
+            <p className="transition-opacity duration-700 group-hover:opacity-0 text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/90">
               {descr}
             </p>
 
