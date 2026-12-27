@@ -44,7 +44,7 @@ function Card({ name, descr, image, price, signature }) {
           </span>
         </div>
 
-        <div className="card-front aspect-[3/4] overflow-hidden relative bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
+        <div className="card-front overflow-hidden relative bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
           {signature && (
             <span className="absolute z-10 top-3 right-3 bg-[#C9A45C] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
               Signature
