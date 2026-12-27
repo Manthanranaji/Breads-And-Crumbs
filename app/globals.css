@@ -56,5 +56,4 @@ a { text-decoration: none;}
 
 .card-back {
     transform: rotateY(0deg);
-    visibility: hidden;
 }
