@@ -17,7 +17,7 @@ const cards = [
     descr: "Buttery layers, made to share with your bestie.",
     price: "140",
     image: "/croissant.jpg",
-    signature: true,
+    best: true,
   }
   
 ]
@@ -58,13 +58,18 @@ function Card({ name, descr, image, price, signature }) {
               Signature
             </span>
           )}
+          {best && (
+            <span className="absolute z-20 top-3 right-3 bg-[#C9A45C] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
+              Bestseller
+            </span>
+          )}
         
-        <div className={`absolute inset-0 p-6 justify-center pr-[45%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ${revealed ? "!bg-transparent !backdrop-blur-none !shadow-none !border-transparent" : ""}`}>
+        <div className={`absolute inset-0 p-6 justify-center pr-[30%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ${revealed ? "!bg-transparent !backdrop-blur-none !shadow-none !border-transparent" : ""}`}>
             <h3 className={`transition-opacity duration-700 ${revealed ? "opacity-0" : "opacity-100"} text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]`}>
               {name}
             </h3>
 
-            <span className={`transition-opacity duration-700 ${revealed ? "opacity-0" : "opacity-100"} text-lg font-cormorant tracking-wider text-[#F0D58C] font-semibold`}>
+            <span className={`transition-opacity duration-700 ${revealed ? "opacity-0" : "opacity-100"} text-lg font-inter tracking-wider text-[#F0D58C] font-semibold`}>
               {price}
             </span>
 
@@ -126,7 +131,7 @@ export default function Home(){
 
 <section
   id="fav"
-  className="w-full h-fit px-4 py-16 flex flex-col gap-8"
+  className="flex flex-col gap-8"
 >
   <div>
     {cards.map((card) => (
