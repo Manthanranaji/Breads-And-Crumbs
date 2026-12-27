@@ -103,7 +103,7 @@ function Card({ name, descr, image, price, signature, best }) {
             </span>
           )}
         
-        <div className={`absolute inset-0 p-6 justify-center pr-[30%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ${revealed ? "!bg-transparent !backdrop-blur-none !shadow-none !border-transparent" : ""}`}>
+        <div className={`absolute inset-0 p-6 justify-center pr-[30%] flex flex-col z-10 bg-black/15 border border-white/30 rounded-3xl backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] transition-[opacity,background-color,backdrop-filter,border-color,box-shadow] duration-500 ease-in-out ${revealed ? "!bg-transparent !backdrop-blur-none !shadow-none !border-transparent" : ""}`}>
             <h3 className={`transition-opacity duration-700 ${revealed ? "opacity-0" : "opacity-100"} text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]`}>
               {name}
             </h3>
@@ -151,7 +151,7 @@ export default function Home(){
         <h1 className="opacity-0 animate-fade-left text-[#FAF3DC] font-fraunces text-7xl">Breads<span className="opacity-0 animate-fade-up [animation-delay:800ms] -mt-1 block text-5xl text-center">&</span><span className="opacity-0 animate-fade-right [animation-delay:400ms] -mt-3 block text-right">Crumbs</span></h1>
         <p className="opacity-0 animate-fade-up [animation-delay:1200ms] text-center mt-4 font-inter text-[#E8D9B5] tracking-wider text-sm">Stop the world, have a coffee.</p>
       
-        <a className="mx-auto mt-6 font-frauces text-[#FAF3DC] bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] py-2 px-6 font-lg rounded-xl shadow-lg border border-white/30 font-inter font-light tracking-wider w-fit text-"
+        <a className="opacity-0 animate-fade-up [animation-delay:1500ms] mx-auto mt-6 font-frauces text-[#FAF3DC] bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] py-2 px-6 font-lg rounded-xl shadow-lg border border-white/30 font-inter font-light tracking-wider w-fit text-"
           href="https://wa.me/919876634626"
           rel="noreferrer noopener"
         >
@@ -159,7 +159,7 @@ export default function Home(){
         </a>
       </section>
       
-      <div className="opacity-0 animate-fade-up [animation-delay:1600ms] flex items-center gap-4 px-4 -mt-80">
+      <div className="opacity-0 animate-fade-up [animation-delay:1800ms] flex items-center gap-4 px-4 -mt-80">
   <div className="flex-1 h-px bg-[#E7D7B8]" />
 
   <h2 className="text-[#FAF3DC] tracking-wider font-inter text-sm whitespace-nowrap">
