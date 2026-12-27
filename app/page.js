@@ -36,7 +36,7 @@ function Card({ name, descr, image, price, signature }) {
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderMessage)}`
 
   return (
-    <div ref={ref} className="card-flip">
+    <div ref={ref} className="card-flip w-full max-w-sm mx-auto">
       <div className={`card-inner ${flipped ? 'flipped' : ''}`}>
         <div className="card-back bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl flex items-center justify-center">
           <span className="font-fraunces text-[#5B1212]/20 tracking-widest text-sm">
@@ -44,44 +44,35 @@ function Card({ name, descr, image, price, signature }) {
           </span>
         </div>
 
-        <div className="card-front relative bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
-          {signature && (
-            <span className="absolute top-3 right-3 bg-[#C9A45C] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
-              Signature
-            </span>
-          )}
+        <div className="card-front relative overflow-hidden aspect-[3/4] rounded-3xl border border-white/30 shadow-xl">
+  <Image src={image} alt={name} fill sizes="(max-width: 448px) 100vw, 384px" className="object-cover" />
 
-          <div className="w-full flex flex-col z-10">
-            <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
-              {name}
-            </h3>
+  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
-            <span className="text-lg font-inter tracking-wider text-[#F0D58C] font-semibold">
-              {price}
-            </span>
+  {signature && (
+    <span className="absolute top-4 right-4 bg-[#C9A45C] text-[#2E1F16] text-[10px] font-inter font-semibold tracking-widest uppercase px-3 py-1 rounded-full">
+      Signature
+    </span>
+  )}
 
-            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/70">
-              {descr}
-            </p>
+  <div className="absolute inset-x-3 bottom-3 rounded-2xl p-4 bg-white/10 backdrop-blur-[4px] border border-white/30 shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)]">
+    <div className="flex justify-between items-baseline gap-3">
+      <h3 className="text-xl font-fraunces font-semibold text-[#FAF3DC]">{name}</h3>
+      <span className="text-lg font-inter font-semibold text-[#F0D58C]">{price}</span>
+    </div>
 
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 border border-white/30 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] shadow-lg rounded-xl bg-white/5 hover:bg-white/10 text-[#2E1F16] font-inter text-xs md:text-sm tracking-wide px-4 py-2 w-fit transition-colors"
-            >
-              Order on WhatsApp
-            </a>
-          </div>
+    <p className="mt-1 text-xs font-inter text-[#FAF3DC]/80">{descr}</p>
 
-          <div className="w-full md:h-64">
-            <img
-              src={image}
-              
-              className="rounded-sm w-full h-full md:object-contain z-0 md:rounded-lg object-cover"
-            />
-          </div>
-        </div>
+    <a
+      href={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-3 block w-full text-center rounded-xl py-2.5 bg-white/15 border border-white/30 text-[#FAF3DC] font-inter text-sm tracking-wide"
+    >
+      Order on WhatsApp
+    </a>
+  </div>
+</div>
       </div>
 
       
