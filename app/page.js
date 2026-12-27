@@ -51,7 +51,7 @@ function Card({ name, descr, image, price, signature }) {
             </span>
           )}
 
-          <div className="w-full flex flex-col z-10 bg-white/5 border border-white/30 px-2 py-2 rounded-xl shadow-lg backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)]">
+          <div className="w-full flex flex-col z-10 bg-black/5 border border-white/30 px-2 py-2 rounded-xl shadow-lg backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)]">
             <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
               {name}
             </h3>
