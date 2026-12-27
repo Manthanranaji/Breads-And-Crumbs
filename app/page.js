@@ -40,7 +40,7 @@ function Card({ name, descr, image, price, signature }) {
       <div className={`card-inner ${flipped ? 'flipped' : ''}`}>
         <div className="card-back bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl flex items-center justify-center">
           <span className="font-fraunces text-[#5B1212]/20 tracking-widest text-sm">
-            Breads & Crumbs
+            
           </span>
         </div>
 
