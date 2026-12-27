@@ -18,8 +18,47 @@ const cards = [
     price: "140",
     image: "/croissant.jpg",
     best: true,
-  }
-  
+  },
+  {
+    name: "Veg Grilled Sandwich",
+    descr: "Crispy enough to break your teeth.",
+    price: "190",
+    image: "",
+    best: false,
+    signature: false,
+  },
+  {
+    name: "Peri Peri Fries",
+    descr: "Crunchy and spicy, you will spit fire.",
+    price: "160",
+    image: "",
+    best: false,
+    signature: false,
+  },
+  {
+    name: "Classic Cold Coffee",
+    descr: "The nostalgia coffee, feels like a dessert.",
+    price: "180",
+    image: "",
+    best: false,
+    signature: false,
+  },
+  {
+    name: "Cafe Latte",
+    descr: "Give her a heart on latte.",
+    price: "170",
+    image: "",
+    best: false,
+    signature: false,
+  },
+  {
+    name: "Cappucino",
+    descr: "Even your beardless friend can have a moustache (of foam)",
+    price: "160",
+    image: "",
+    best: false,
+    signature: false,
+  },
 ]
 
 const WHATSAPP_NUMBER = "919876634626" // e.g. "919999999999", no + or spaces
