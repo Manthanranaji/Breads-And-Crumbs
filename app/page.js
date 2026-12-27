@@ -44,9 +44,9 @@ function Card({ name, descr, image, price, signature }) {
           </span>
         </div>
 
-        <div className="card-front relative bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
+        <div className="card-front relative bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] border border-white/30 shadow-xl rounded-3xl p-6 flex justify-between items-center md:grid md:grid-cols-[1fr_1.5fr] md:gap-8 gap-4">
           {signature && (
-            <span className="absolute top-3 right-3 bg-[#5B1212] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
+            <span className="absolute top-3 right-3 bg-[#C9A45C] text-[#F4E8D3] text-[10px] tracking-widest uppercase font-albert-sans px-2 py-1 rounded-full">
               Signature
             </span>
           )}
@@ -56,11 +56,11 @@ function Card({ name, descr, image, price, signature }) {
               {name}
             </h3>
 
-            <span className="text-sm font-inter tracking-wider text-[#2E1F16]">
+            <span className="text-lg font-inter tracking-wider text-[#F0D58C] font-semibold">
               {price}
             </span>
 
-            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-white/70">
+            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/70">
               {descr}
             </p>
 
@@ -68,7 +68,7 @@ function Card({ name, descr, image, price, signature }) {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 border border-white/60 bg-white/10 hover:bg-white/20 text-[#2E1F16] font-albert-sans text-xs md:text-sm tracking-wide px-4 py-2 rounded-md w-fit transition-colors"
+              className="mt-2 inline-flex items-center justify-center gap-2 border border-white/30 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] shadow-lg rounded-xl bg-white/5 hover:bg-white/10 text-[#2E1F16] font-inter text-xs md:text-sm tracking-wide px-4 py-2 w-fit transition-colors"
             >
               Order on WhatsApp
             </a>
@@ -94,11 +94,18 @@ export default function Home(){
     <div className="w-full min-h-screen bg-[#5E6B3A]">
       <NavBar/>
       <section className="flex flex-col w-full min-h-screen mt-40 px-6">
-        <h1 className="text-[#FAF3DC] font-fraunces text-7xl">Breads<span className="-mt-1 block text-5xl text-center">&</span><span className="-mt-3 block text-right">Crumbs</span></h1>
-        <p className="text-center mt-4 font-inter text-[#E8D9B5] tracking-wider text-sm">Stop the world, have a coffee.</p>
+        <h1 className="opacity-0 animate-fade-left text-[#FAF3DC] font-fraunces text-7xl">Breads<span className="opacity-0 animate-fade-up [animation-delay:800ms] -mt-1 block text-5xl text-center">&</span><span className="opacity-0 animate-fade-right [animation-delay:400ms] -mt-3 block text-right">Crumbs</span></h1>
+        <p className="opacity-0 animate-fade-up [animation-delay:1200ms] text-center mt-4 font-inter text-[#E8D9B5] tracking-wider text-sm">Stop the world, have a coffee.</p>
+      
+        <a className="mx-auto mt-6 font-frauces text-[#FAF3DC] bg-white/5 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] py-2 px-6 font-lg rounded-xl shadow-lg border border-white/30 font-inter font-light tracking-wider w-fit text-"
+          href="https://wa.me/919876634626"
+          rel="noreferrer noopener"
+        >
+          Contact
+        </a>
       </section>
       
-      <div className="opacity-0 animate-fade-up [animation-delay:1400ms] flex items-center gap-4 px-4 -mt-80">
+      <div className="opacity-0 animate-fade-up [animation-delay:1600ms] flex items-center gap-4 px-4 -mt-80">
   <div className="flex-1 h-px bg-[#E7D7B8]" />
 
   <h2 className="text-[#FAF3DC] tracking-wider font-inter text-sm whitespace-nowrap">
