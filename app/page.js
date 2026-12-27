@@ -180,6 +180,47 @@ export default function Home(){
   </div>
 </section>
 
+<footer id="cont" className="bg-[#C9A45C] mt-44 py-12 px-6 text-center text-[#F4E8D3]">
+  <p className="font-fraunces font-semibold mb-1 text-2xl text-[#F4E8D3] tracking-wider">
+    Breads & Crumbs
+  </p>
+  <p className="text-[9px] text-[#E7D7B8] font-albert-sans tracking-widest mb-8">
+    HANDMADE · BAKED FRESH
+  </p>
+
+  <div className="max-w-sm mx-auto mb-8 space-y-3 text-left">
+    <div className="border-t border-[#F4E8D3]/20 pt-3">
+      <p className="text-xs font-inter font-semibold tracking-wide text-[#F4E8D3]">
+        Cafe timings: 10am – 11pm
+      </p>
     </div>
-  );
+
+    <div className="border-t border-[#F4E8D3]/20 pt-3">
+      <p className="text-[11px] font-inter text-[#E7D7B8] mt-1">
+        All prices above are in rupees
+      </p>
+    </div>
+
+    <div className="border-t border-[#F4E8D3]/20 pt-3">
+      <p className="text-xs font-inter font-semibold tracking-wide text-[#F4E8D3]">
+        GST and Taxes extra
+      </p>
+    </div>
+  </div>
+
+  <div className="flex justify-center gap-6 text-[#F4E8D3] mb-6 font-albert-sans text-sm tracking-widest">
+    <a href="https://instagram.com/manthan.webdev" target="_blank" rel="noopener noreferrer" className="hover:text-[#E7D7B8] transition-colors">
+      Instagram
+    </a>
+    <a href="https://wa.me/919876634626" target="_blank" rel="noopener noreferrer" className="hover:text-[#E7D7B8] transition-colors">
+      WhatsApp
+    </a>
+  </div>
+
+  <p className="font-albert-sans text-[10px] tracking-widest text-[#F4E8D3]/60">
+    © breads & crumbs · {new Date().getFullYear()}
+  </p>
+</footer>
+    </div>
+  )
 }
