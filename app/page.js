@@ -126,7 +126,7 @@ export default function Home(){
 
 <section
   id="fav"
-  className="w-full h-fit px-4 py-16 flex flex-col"
+  className="w-full h-fit px-4 py-16 flex flex-col gap-8"
 >
   <div>
     {cards.map((card) => (
