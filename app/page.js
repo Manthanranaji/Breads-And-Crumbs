@@ -56,11 +56,11 @@ function Card({ name, descr, image, price, signature }) {
               {name}
             </h3>
 
-            <span className="text-lg font-inter tracking-wider text-[#F0D58C] font-semibold">
+            <span className="text-lg font-cormorant tracking-wider text-[#F0D58C] font-semibold">
               {price}
             </span>
 
-            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/70">
+            <p className="text-xs md:text-sm font-inter font-light tracking-wide text-[#FAF3DC]/90">
               {descr}
             </p>
 
@@ -68,7 +68,7 @@ function Card({ name, descr, image, price, signature }) {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 border border-white/30 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] shadow-lg rounded-xl bg-white/5 hover:bg-white/10 text-[#2E1F16] font-inter text-xs md:text-sm tracking-wide px-4 py-2 w-fit transition-colors"
+              className="mt-2 inline-flex items-center justify-center gap-2 border border-white/30 backdrop-blur-[2px] shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.3),0_8px_24px_rgba(0,0,0,0.2)] shadow-lg rounded-xl bg-white/5 hover:bg-white/10 text-[#FAFAFA] font-inter text-xs md:text-sm tracking-wide px-4 py-2 w-fit transition-colors"
             >
               Order on WhatsApp
             </a>
