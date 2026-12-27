@@ -51,7 +51,7 @@ function Card({ name, descr, image, price, signature }) {
             </span>
           )}
 
-          <div className="w-full flex flex-col z-10">
+          <div className="w-full flex flex-col z-10 bg-white">
             <h3 className="text-2xl md:text-3xl font-fraunces font-semibold text-[#FAF3DC]">
               {name}
             </h3>
