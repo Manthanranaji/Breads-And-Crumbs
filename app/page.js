@@ -23,7 +23,7 @@ const cards = [
     name: "Veg Grilled Sandwich",
     descr: "Crispy enough to break your teeth.",
     price: "190",
-    
+    image: "",
     best: false,
     signature: false,
   },
@@ -126,7 +126,7 @@ function Card({ name, descr, image, price, signature, best }) {
               Order on WhatsApp
             </a>
           </div>
-
+        {image &&(
           <div className="w-full md:h-64">
             <img
               src={image}
@@ -134,6 +134,7 @@ function Card({ name, descr, image, price, signature, best }) {
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
+        )}
         </div>
       </div>
 
