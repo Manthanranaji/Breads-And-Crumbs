@@ -227,7 +227,7 @@ export default function Home(){
   </div>
 
   <p className="font-albert-sans text-[10px] tracking-widest text-[#F4E8D3]/60">
-    © breads & crumbs · {new Date().getFullYear()}
+    © breads & crumbs · 2026
   </p>
 </footer>
     </div>
